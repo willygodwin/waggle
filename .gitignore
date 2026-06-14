@@ -1,1 +1,17 @@
+# dependencies
 /node_modules
+
+# runtime datastore (created on first run / seeded automatically)
+/data
+
+# env & logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

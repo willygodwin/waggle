@@ -376,6 +376,9 @@ app.post('/api/report', authMiddleware, (req, res) => {
   res.json({ ok: true });
 });
 
+// ---------- health check (used by Railway / uptime probes) ----------
+app.get('/healthz', (req, res) => res.json({ ok: true, uptime: process.uptime() }));
+
 // ---------- boot ----------
 seedIfEmpty();
 app.listen(PORT, () => {

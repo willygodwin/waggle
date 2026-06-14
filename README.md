@@ -37,6 +37,40 @@ Any of these log in with password **`password123`**:
 Or just **sign up** with your own email — add a dog, and start swiping. Several seed
 owners are set to "like you back" automatically, so you'll get a match within a few swipes.
 
+## Deploy
+
+This is a Node server, so it needs a host that runs Node — **not** GitHub Pages
+(Pages only serves static files and can't run the backend, API, auth, or datastore).
+
+### Railway (recommended)
+
+The repo is Railway-ready (`railway.json`, `/healthz` health check, `PORT` from env).
+
+**Option A — from GitHub (easiest):**
+1. Push this repo to GitHub.
+2. In Railway: **New Project → Deploy from GitHub repo →** pick `waggle`.
+3. Railway auto-detects Node, runs `npm install` + `npm start`, and assigns a public URL.
+
+**Option B — Railway CLI:**
+```bash
+npm i -g @railway/cli
+railway login
+railway init
+railway up
+```
+
+**Make data survive redeploys (important):** the JSON datastore writes to `./data`,
+and Railway's filesystem is **ephemeral** — every redeploy/restart wipes accounts and
+matches. To persist:
+1. Add a **Volume** to the service, mounted at e.g. `/data`.
+2. Set an env var `DATA_DIR=/data`.
+
+The app reads `DATA_DIR` and stores `db.json` there. For anything beyond a demo, move
+to PostgreSQL (see "shortcuts" below) — the JSON store is single-process only.
+
+Other Node hosts (Render, Fly.io, a VPS) work the same way: `npm start`, set `PORT`
+if required, mount durable storage for `./data` (or set `DATA_DIR`).
+
 ## What's implemented (the MVP core loop)
 
 - Email/password **auth** (register, login, logout).

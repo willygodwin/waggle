@@ -1,0 +1,14 @@
+{
+  "name": "waggle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Waggle — a dog playdate & walking-buddy matchmaker (MVP)",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node src/seed.js --force"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

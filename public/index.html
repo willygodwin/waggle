@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waggle — find your dog's next walking buddy</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>" />
+</head>
+<body>
+  <header id="topbar" class="hidden">
+    <div class="brand" data-nav="deck">🐾 Waggle</div>
+    <nav id="nav">
+      <button class="nav-btn" data-nav="deck">Discover</button>
+      <button class="nav-btn" data-nav="matches">Matches <span id="matchBadge" class="badge hidden">0</span></button>
+      <button class="nav-btn" data-nav="profile">Profile</button>
+      <button class="nav-btn ghost" id="logoutBtn">Log out</button>
+    </nav>
+  </header>
+
+  <main id="app"><!-- views render here --></main>
+
+  <!-- Match celebration modal -->
+  <div id="matchModal" class="modal hidden">
+    <div class="modal-card match-card">
+      <div class="confetti">🎉</div>
+      <h2>It's a match!</h2>
+      <p id="matchText">You and <b>Maya</b> both want to walk together.</p>
+      <div class="modal-actions">
+        <button class="btn" id="matchSayHi">Say hi 👋</button>
+        <button class="btn ghost" id="matchKeepSwiping">Keep swiping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report modal -->
+  <div id="reportModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Report or block</h3>
+      <p class="muted" id="reportWho"></p>
+      <label>Reason
+        <select id="reportReason">
+          <option value="inappropriate">Inappropriate content</option>
+          <option value="harassment">Harassment</option>
+          <option value="fake">Fake or spam profile</option>
+          <option value="safety">Safety concern</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label>Details (optional)
+        <textarea id="reportDetails" rows="3" placeholder="What happened?"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button class="btn danger" id="reportSubmit">Block &amp; report</button>
+        <button class="btn ghost" id="reportCancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
